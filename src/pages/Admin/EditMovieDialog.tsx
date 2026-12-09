@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import Dialog from '../../components/Dialog'
+import Icon from '../../components/Icon'
 import Message, { failed, ok, type Notice } from '../../components/Message'
 import { api } from '../../services/api'
 import { errorMessage } from '../../services/http'
@@ -32,7 +33,7 @@ const EditMovieDialog = ({ movie, onChanged, onClose }: Props) => {
 
   return (
     <Dialog label={`Editar ${movie.title}`} className='editMovieModal' onClose={onClose}>
-      <button className='modalCloseBtn' aria-label='Cerrar' onClick={onClose}>✕</button>
+      <button className='modalCloseBtn' aria-label='Cerrar' onClick={onClose}><Icon name='close' /></button>
       <h2 className='editMovieTitle'>Editar: {movie.title}</h2>
       <form onSubmit={submit}>
         <MovieFormFields idPrefix='editar' movieForm={form} genres={genres} onChange={handleChange} onGenreChange={(genreIds) => setForm((prev) => ({ ...prev, genreIds }))} />

@@ -1,323 +1,99 @@
-.registerContainer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  padding: 80px 16px 48px;
-}
+.registerContainer { align-content: start; gap: 1.5rem; }
+.registerForm { max-width: 560px; }
 
-/* ── Step indicator ── */
-.stepIndicator {
-  display: flex;
-  align-items: center;
-  margin-bottom: 28px;
-}
-
+.stepIndicator { display: flex; align-items: center; justify-content: center; gap: 0.6rem; }
 .stepDot {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-pill);
-  border: 2px solid var(--border-solid);
-  color: var(--text-muted);
-  font-size: 13px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.25s var(--ease);
-}
-
-.stepDot.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-  box-shadow: 0 0 12px var(--accent-glow);
-}
-
-.stepLine {
-  width: 56px;
-  height: 2px;
-  background: var(--border-solid);
-}
-
-/* ── Form ── */
-.registerForm {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-solid);
-  padding: 40px;
-  border-radius: var(--radius-l);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
-  width: 500px;
-  max-width: 92vw;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.registerForm h1 {
-  text-align: center;
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--text);
-  letter-spacing: -0.4px;
-  margin-bottom: 0;
-}
-
-.registerSubtitle {
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 13px;
-  margin-top: -4px;
-}
-
-.registerGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.registerLoginLink {
-  text-align: center;
-  font-size: 13px;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
   color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.2s var(--ease);
 }
+.stepDot.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.stepLine { width: 64px; height: 2px; border-radius: 2px; background: var(--border-strong); }
 
-.registerLoginLink a {
-  color: var(--accent);
-  text-decoration: none;
-  font-weight: 600;
-}
+.registerGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.cardDetailsRow { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.cardInput { font-variant-numeric: tabular-nums; letter-spacing: 0.06em; }
 
-.registerLoginLink a:hover { text-decoration: underline; }
-
-/* ── Card preview ── */
-.cardPreview {
-  background: linear-gradient(135deg, #1a1020 0%, #0e1525 55%, #150e1e 100%);
-  border-radius: var(--radius-m);
-  padding: 22px 26px;
-  min-height: 172px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.07);
-  position: relative;
-  overflow: hidden;
-}
-
-.cardPreview::before {
-  content: '';
-  position: absolute;
-  top: -40px; right: -40px;
-  width: 160px; height: 160px;
-  background: rgba(255, 45, 85, 0.07);
-  border-radius: 50%;
-}
-
-.cardPreview::after {
-  content: '';
-  position: absolute;
-  bottom: -60px; left: -20px;
-  width: 200px; height: 200px;
-  background: rgba(255, 45, 85, 0.04);
-  border-radius: 50%;
-}
-
-.cardTop {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-
-.cardChip {
-  width: 42px;
-  height: 30px;
-  background: linear-gradient(135deg, #c8a951 0%, #e8c96a 40%, #c8a951 60%, #a88831 100%);
-  border-radius: 5px;
-  position: relative;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-}
-
-.cardChip::before {
-  content: '';
-  position: absolute;
-  top: 50%; left: 0; right: 0;
-  height: 1px;
-  background: rgba(0,0,0,0.2);
-  transform: translateY(-50%);
-}
-
-.cardChip::after {
-  content: '';
-  position: absolute;
-  left: 50%; top: 0; bottom: 0;
-  width: 1px;
-  background: rgba(0,0,0,0.2);
-  transform: translateX(-50%);
-}
-
-.cardBrand {
-  font-size: 20px;
-  font-weight: 900;
-  font-style: italic;
-  color: #fff;
-  letter-spacing: 2px;
-  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
-}
-
-.cardNumberDisplay {
-  display: flex;
-  gap: 14px;
-  font-family: 'Courier New', monospace;
-  font-size: 19px;
-  letter-spacing: 3px;
-  color: #fff;
-  margin: 6px 0;
-}
-
-.cardBottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-}
-
-.cardHolderSection,
-.cardExpirySection {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.cardLabel {
-  font-size: 9px;
-  color: rgba(255,255,255,0.45);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.cardValue {
-  font-size: 12px;
-  color: #fff;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-/* ── Card input ── */
-.cardInput {
-  font-family: 'Courier New', monospace;
-  letter-spacing: 2px;
-}
-
-.cardDetailsRow {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-/* ── Secure note ── */
 .secureNote {
-  font-size: 12px;
-  color: var(--text-muted);
-  text-align: center;
-  padding: 8px 12px;
-  background: var(--bg-surface);
-  border-radius: var(--radius-s);
-  border: 1px solid var(--border);
-}
-
-/* ── Actions ── */
-.registerActions {
-  display: flex;
-  gap: 10px;
-}
-
-.backBtn {
-  flex-shrink: 0;
-  padding: 12px 18px;
-  background: none;
-  color: var(--text-sub);
-  border: 1px solid var(--border-solid);
-  border-radius: var(--radius-m);
-  font-size: 14px;
-  font-family: inherit;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: border-color 0.15s var(--ease), color 0.15s var(--ease);
-}
-
-.backBtn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.registerActions .loginBtn {
-  flex: 1;
-  margin-top: 0;
-}
-
-/* ── Success ── */
-.registerSuccess {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-solid);
-  padding: 48px 40px;
-  border-radius: var(--radius-l);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
-  text-align: center;
-  max-width: 440px;
-  width: 92vw;
-}
-
-.successIcon {
-  width: 60px;
-  height: 60px;
-  background: rgba(34, 197, 94, 0.15);
-  border: 2px solid rgba(34, 197, 94, 0.4);
-  border-radius: var(--radius-pill);
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: 26px;
-  color: #22c55e;
-  margin: 0 auto 20px;
+  gap: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-m);
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: 0.85rem;
 }
+.lockIcon { font-size: 1rem; }
 
-.registerSuccess h2 {
-  font-size: 20px;
+.registerActions { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; }
+.registerActions .loginBtn { margin-top: 0; }
+.backBtn { min-height: 48px; }
+
+.registerSuccess {
+  width: 100%;
+  max-width: 460px;
+  padding: 2.5rem 2.25rem;
+  text-align: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-card);
+}
+.successIcon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: 1.75rem;
   font-weight: 700;
-  color: var(--text);
-  margin-bottom: 12px;
-  letter-spacing: -0.3px;
 }
-
-.registerSuccess p {
-  color: var(--text-sub);
-  font-size: 14px;
-  line-height: 1.6;
-  margin-bottom: 8px;
-}
-
+.registerSuccess h2 { font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 0.75rem; }
+.registerSuccess p { color: var(--text-sub); margin-bottom: 0.5rem; }
 .registerSuccess strong { color: var(--text); }
+.redirectNote { font-size: 0.85rem; color: var(--text-muted) !important; margin-top: 1.25rem; }
 
-.redirectNote {
-  color: var(--text-muted) !important;
-  font-size: 12px !important;
-  margin-top: 16px !important;
+/* Vista previa de la tarjeta */
+.cardPreview {
+  position: relative;
+  aspect-ratio: 1.586;
+  max-width: 340px;
+  width: 100%;
+  margin: 0.25rem auto 0.5rem;
+  padding: 1.3rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 16px;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(245, 181, 68, 0.55), transparent 55%),
+    linear-gradient(135deg, #2b2620, #121110 70%);
+  border: 1px solid rgba(255, 244, 225, 0.14);
+  box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.8);
 }
-
-@media (max-width: 768px) {
-  .registerContainer { padding: 80px 16px 40px; }
-  .registerForm { width: 100%; }
-}
+.cardTop { display: flex; justify-content: space-between; align-items: center; }
+.cardChip { width: 42px; height: 30px; border-radius: 6px; background: linear-gradient(135deg, #f7d58a, #b8893a); }
+.cardBrand { font-weight: 800; font-style: italic; letter-spacing: 0.04em; font-size: 1.2rem; }
+.cardNumberDisplay { display: flex; gap: 0.9rem; font-size: 1.2rem; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
+.cardBottom { display: flex; justify-content: space-between; gap: 1rem; }
+.cardHolderSection, .cardExpirySection { display: flex; flex-direction: column; gap: 0.1rem; }
+.cardLabel { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.65; }
+.cardValue { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
 
 @media (max-width: 540px) {
-  .registerForm { padding: 28px 20px; gap: 14px; }
-  .registerForm h1 { font-size: 20px; }
-  .registerGrid { grid-template-columns: 1fr; }
-  .cardDetailsRow { grid-template-columns: 1fr; }
-  .cardNumberDisplay { font-size: 16px; gap: 10px; letter-spacing: 2px; }
-  .registerActions { flex-direction: column-reverse; }
-  .backBtn { width: 100%; text-align: center; }
-  .registerSuccess { padding: 36px 24px; }
+  .registerGrid, .cardDetailsRow { grid-template-columns: 1fr; }
+  .loginForm, .registerForm { padding: 1.5rem; }
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import { api } from '../../services/api'
+import Icon from '../../components/Icon'
 import './VerifyEmail.css'
 
 const VerifyEmail = () => {
@@ -25,7 +26,7 @@ const VerifyEmail = () => {
   if (status === 'success') return (
     <div className='verifyContainer'>
       <div className='verifyBox success'>
-        <div className='verifyIcon'>✓</div>
+        <div className='verifyIcon'><Icon name='check' size={28} /></div>
         <h2>¡Email verificado!</h2>
         <p>Tu cuenta está activa. Ya puedes iniciar sesión.</p>
         <Link className='verifyBtn' to='/login'>Ir al login</Link>
@@ -36,7 +37,7 @@ const VerifyEmail = () => {
   return (
     <div className='verifyContainer'>
       <div className='verifyBox error'>
-        <div className='verifyIcon'>✕</div>
+        <div className='verifyIcon'><Icon name='close' size={28} /></div>
         <h2>Enlace inválido o expirado</h2>
         <p>El enlace de verificación no es válido o ha caducado.</p>
         <Link className='verifyBtn' to='/register'>Volver al registro</Link>

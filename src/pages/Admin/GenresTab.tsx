@@ -1,3 +1,4 @@
+import { euros } from '../../utils/money'
 import { useState, type FormEvent } from 'react'
 import Dialog from '../../components/Dialog'
 import Message, { failed, ok, type Notice } from '../../components/Message'
@@ -57,7 +58,7 @@ const GenresTab = () => {
         {genres.map((g) => (
           <div key={g.id} className='adminCard'>
             <div className='adminCardBody'><h3 className='adminCardTitle'>{g.name}</h3></div>
-            <span className='adminCardPrice'>{g.price.toFixed(2)} €/día</span>
+            <span className='adminCardPrice'>{euros(g.price)}/día</span>
             <div className='adminCardActions row'>
               <button className='editBtn' onClick={() => { setEditing(g); setForm({ name: g.name, price: g.price.toFixed(2) }); setNotice(null) }}>Editar</button>
               <button className='deleteBtn' onClick={() => setDeleting(g)}>Eliminar</button>

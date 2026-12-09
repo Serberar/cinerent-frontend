@@ -1,359 +1,106 @@
 .accountContainer {
-  max-width: 700px;
+  width: min(880px, 100% - 2.5rem);
   margin: 0 auto;
-  padding: 88px 24px 56px;
-}
-
-.accountHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.accountHeader h1 {
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--text);
-  letter-spacing: -0.4px;
-}
-
-.welcome {
-  color: var(--text-sub);
-  font-size: 14px;
-  margin-bottom: 28px;
-}
-
-.welcome strong { color: var(--text); }
-
-/* ── Sections ── */
-.personalDataContainer {
-  background: var(--bg-elevated);
-  border-radius: var(--radius-m);
-  padding: 24px;
-  border: 1px solid var(--border-solid);
-}
-
-.personalDataContainer h2 {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 20px;
-  letter-spacing: -0.2px;
-}
-
-.cardSection { margin-top: 16px; }
-
-/* ── Editable field ── */
-.editableField {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
-  flex-wrap: wrap;
-}
-
-.editableField label {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-sub);
-  flex: 0 0 120px;
-}
-
-.editableField span {
-  color: var(--text);
-  font-size: 14px;
-  flex: 1;
-}
-
-.editableField input {
-  flex: 1;
-  padding: 9px 12px;
-  background: var(--bg-surface);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-s);
-  color: var(--text);
-  font-size: 14px;
-  font-family: inherit;
-  outline: none;
-  box-shadow: 0 0 0 3px var(--accent-dim);
-}
-
-.readonlyField { opacity: 0.45; }
-
-/* ── Buttons ── */
-.editBtn {
-  background: none;
-  color: var(--text-sub);
-  border: 1px solid var(--border-solid);
-  border-radius: var(--radius-s);
-  padding: 5px 12px;
-  font-size: 12px;
-  font-family: inherit;
-  cursor: pointer;
-  transition: border-color 0.15s var(--ease), color 0.15s var(--ease);
-}
-
-.editBtn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.saveBtn {
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  border-radius: var(--radius-s);
-  padding: 6px 14px;
-  font-size: 12px;
-  font-family: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s var(--ease);
-}
-
-.saveBtn:hover { background: var(--accent-hover); }
-
-.cancelBtn {
-  background: none;
-  color: var(--text-sub);
-  border: 1px solid var(--border-solid);
-  border-radius: var(--radius-s);
-  padding: 6px 14px;
-  font-size: 12px;
-  font-family: inherit;
-  cursor: pointer;
-  transition: border-color 0.15s var(--ease), color 0.15s var(--ease);
-}
-
-.cancelBtn:hover {
-  border-color: var(--text-sub);
-  color: var(--text);
-}
-
-.logoutBtn {
-  background: none;
-  color: var(--text-sub);
-  border: 1px solid var(--border-solid);
-  border-radius: var(--radius-pill);
-  padding: 7px 16px;
-  font-size: 13px;
-  font-family: inherit;
-  cursor: pointer;
-  transition: border-color 0.15s var(--ease), color 0.15s var(--ease);
-}
-
-.logoutBtn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-/* ── Messages ── */
-.saveMessage {
-  margin-top: 12px;
-  padding: 10px 16px;
-  border-radius: var(--radius-s);
-  font-size: 13px;
-  text-align: center;
-}
-
-.saveMessage.success {
-  background: rgba(34, 197, 94, 0.1);
-  color: #22c55e;
-  border: 1px solid rgba(34, 197, 94, 0.2);
-}
-
-.saveMessage.error {
-  background: var(--accent-dim);
-  color: var(--accent);
-  border: 1px solid rgba(255, 45, 85, 0.2);
-}
-
-/* ── Card masked row ── */
-.cardMasked {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--text);
-  font-size: 14px;
-  letter-spacing: 1px;
-}
-
-.cardIcon { font-size: 18px; }
-
-.cardForm { margin-top: 1.2rem; }
-
-.cardFormActions {
-  display: flex;
-  gap: 0.6rem;
-  justify-content: flex-end;
-  margin-top: 1rem;
-}
-
-/* ── Card preview ── */
-.cardPreview {
-  background: linear-gradient(135deg, #1a1020 0%, #0e1525 55%, #150e1e 100%);
-  border-radius: var(--radius-m);
-  padding: 20px 24px;
-  color: #fff;
-  width: 100%;
-  max-width: 340px;
-  box-sizing: border-box;
-  margin-top: 0.5rem;
-  border: 1px solid rgba(255,255,255,0.06);
-  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
-  position: relative;
-  overflow: hidden;
-}
-
-.cardPreview::before {
-  content: '';
-  position: absolute;
-  top: -40px; right: -40px;
-  width: 140px; height: 140px;
-  background: rgba(255, 45, 85, 0.07);
-  border-radius: 50%;
-}
-
-.cardTop {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.2rem;
-}
-
-.cardChip {
-  width: 38px;
-  height: 28px;
-  background: linear-gradient(135deg, #c8a951 0%, #e8c96a 40%, #c8a951 60%, #a88831 100%);
-  border-radius: 4px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-}
-
-.cardBrand {
-  font-size: 1rem;
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: 1px;
-}
-
-.cardNumberDisplay {
-  display: flex;
-  gap: 0.8rem;
-  font-family: 'Courier New', monospace;
-  font-size: 1rem;
-  letter-spacing: 2px;
-  margin-bottom: 1rem;
-}
-
-.cardBottom { display: flex; gap: 1.5rem; }
-
-.cardHolderSection,
-.cardExpirySection {
+  padding: 2.75rem 0 5rem;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1.25rem;
 }
 
-.cardLabel {
-  font-size: 0.62rem;
-  opacity: 0.55;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+.accountHeader { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 0.75rem; }
+.accountHeader > div { flex: 1; min-width: 0; }
+.accountHeader h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.3rem); font-weight: 700; }
+.accountAvatar {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-size: 1.2rem;
 }
+.welcome { color: var(--text-sub); font-size: 0.92rem; overflow-wrap: anywhere; }
+.welcome strong { color: var(--text); font-weight: 600; }
 
-.cardValue { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.5px; }
+.personalDataContainer, .historyContainer {
+  padding: 1.5rem 1.6rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+}
+.personalDataContainer h2, .historyContainer h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.75rem; }
 
-/* ── Rental history ── */
-.historyContainer {
-  margin-top: 16px;
-  background: var(--bg-elevated);
+.editableField {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 56px;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--border);
+}
+.personalDataContainer h2 + .editableField { border-top: 0; }
+.editableField > label { color: var(--text-sub); font-size: 0.88rem; font-weight: 500; }
+.editableField > span { color: var(--text); overflow-wrap: anywhere; }
+.editableField:has(> input) { grid-template-columns: 140px minmax(0, 1fr) auto auto; }
+.editableField > input { min-height: 40px; }
+.editableField > .saveBtn, .editableField > .cancelBtn, .editableField > .editBtn { min-height: 36px; padding: 0 0.85rem; font-size: 0.85rem; }
+.readonlyField > span { color: var(--text-sub); }
+
+/* Secciones de tarjeta y contraseña */
+.cardMasked { display: flex; align-items: center; gap: 0.75rem; min-height: 44px; }
+.cardMasked > span:nth-child(2) { flex: 1; font-variant-numeric: tabular-nums; letter-spacing: 0.08em; }
+.cardIcon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
   border-radius: var(--radius-m);
-  padding: 24px;
-  border: 1px solid var(--border-solid);
-}
-
-.historyContainer h2 {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 16px;
-  letter-spacing: -0.2px;
-}
-
-.historyEmpty { color: var(--text-muted); font-size: 14px; }
-
-.historyTable {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-
-.historyTable th,
-.historyTable td {
-  padding: 10px 12px;
-  text-align: left;
-  border-bottom: 1px solid var(--border);
-}
-
-.historyTable th {
-  color: var(--text-muted);
-  font-weight: 600;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-}
-
-.historyTable td { color: var(--text-sub); }
-
-.activeStatus {
-  color: #22c55e;
-  font-weight: 600;
-}
-
-.returnBtn {
-  background: none;
-  color: var(--text-sub);
-  border: 1px solid var(--border-solid);
-  border-radius: var(--radius-s);
-  padding: 4px 10px;
-  font-size: 12px;
-  font-family: inherit;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: border-color 0.15s var(--ease), color 0.15s var(--ease);
-}
-
-.returnBtn:hover {
-  border-color: var(--accent);
+  background: var(--accent-soft);
   color: var(--accent);
 }
+.cardForm { display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--border); }
+.cardForm .editableField { display: flex; flex-direction: column; align-items: stretch; gap: 0.4rem; min-height: 0; padding: 0; border: 0; }
+.cardForm .editableField label { color: var(--text-sub); font-size: 0.85rem; font-weight: 500; }
+.cardFormActions { display: flex; justify-content: flex-end; gap: 0.6rem; }
+.saveMessage { margin-top: 0.25rem; }
 
-@media (max-width: 600px) {
-  .accountContainer { padding: 80px 16px 40px; }
+/* Historial */
+.historyEmpty { color: var(--text-sub); }
+.historyTable { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.historyTable th {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+.historyTable td { padding: 0.8rem 0.75rem; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.historyTable tr:last-child td { border-bottom: 0; }
+.historyTable td:first-child { font-weight: 600; }
+.historyTable td:last-child { text-align: right; }
+.activeStatus {
+  display: inline-flex;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.returnBtn { min-height: 34px; padding: 0 0.85rem; font-size: 0.85rem; }
 
-  .personalDataContainer { padding: 18px 16px; }
-
-  .editableField {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-
-  .editableField label { flex: none; }
-
-  .editableField input { width: 100%; }
-
-  .cardMasked { flex-wrap: wrap; }
-
-  .cardFormActions { flex-direction: column-reverse; }
-  .cardFormActions .cancelBtn,
-  .cardFormActions .saveBtn { width: 100%; text-align: center; }
-
-  /* Historial: scroll horizontal en tabla */
-  .historyContainer { padding: 18px 16px; overflow-x: auto; }
-
-  .historyTable { min-width: 480px; }
-
-  .accountHeader h1 { font-size: 18px; }
+@media (max-width: 640px) {
+  .accountHeader { flex-wrap: wrap; }
+  .editableField, .editableField:has(> input) { grid-template-columns: 1fr auto; }
+  .editableField > label { grid-column: 1 / -1; }
+  .historyTable thead { display: none; }
+  .historyTable tr { display: grid; grid-template-columns: 1fr auto; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+  .historyTable td { border: 0; padding: 0.15rem 0; }
 }

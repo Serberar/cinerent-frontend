@@ -28,6 +28,7 @@ const Login = () => {
     <div className='loginContainer'>
       <form className='loginForm' onSubmit={(e) => void handleSubmit(e)}>
         <h1>Iniciar sesión</h1>
+        <p className='loginSubtitle'>Entra para alquilar y ver tus películas.</p>
 
         <div className='loginField'>
           <label htmlFor='email'>Email</label>

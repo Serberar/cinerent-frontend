@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import CardPreview from '../../components/CardPreview/CardPreview'
+import Icon from '../../components/Icon'
 import Message, { failed, ok, type Notice } from '../../components/Message'
 import { errorMessage } from '../../services/http'
 import { useStore } from '../../store/store'
@@ -30,7 +31,7 @@ const CardSection = ({ user }: { user: UserDetails }) => {
     <div className='personalDataContainer cardSection'>
       <h2>Datos bancarios</h2>
       <div className='cardMasked'>
-        <span className='cardIcon'>💳</span>
+        <span className='cardIcon'><Icon name='lock' /></span>
         <span>**** **** **** {user.cardLast4}</span>
         {!open && <button className='editBtn' onClick={() => { setNotice(null); setOpen(true) }}>Actualizar tarjeta</button>}
       </div>

@@ -28,10 +28,13 @@ const Account = () => {
   return (
     <div className='accountContainer'>
       <div className='accountHeader'>
-        <h1>Mi cuenta</h1>
+        <span className='accountAvatar' aria-hidden='true'>{user.firstName[0]}{user.lastName[0]}</span>
+        <div>
+          <h1>Mi cuenta</h1>
+          <p className='welcome'>Hola, <strong>{user.firstName} {user.lastName}</strong> · {user.email}</p>
+        </div>
         <button className='logoutBtn' onClick={handleLogout}>Cerrar sesión</button>
       </div>
-      <p className='welcome'>Hola, <strong>{user.firstName} {user.lastName}</strong></p>
       {isCustomer && <ProfileSection user={user} />}
       <PasswordSection />
       {isCustomer && <CardSection user={user} />}

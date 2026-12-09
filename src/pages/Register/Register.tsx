@@ -4,6 +4,7 @@ import { api } from '../../services/api'
 import { errorMessage } from '../../services/http'
 import { formatCardNumber } from '../../utils/card'
 import CardPreview from '../../components/CardPreview/CardPreview'
+import Icon from '../../components/Icon'
 import './Register.css'
 
 const EMPTY_FORM = {
@@ -95,7 +96,7 @@ const Register = () => {
     return (
       <div className='registerContainer'>
         <div className='registerSuccess'>
-          <div className='successIcon'>✓</div>
+          <div className='successIcon'><Icon name='check' size={30} /></div>
           <h2>¡Cuenta creada!</h2>
           <p>Enviamos un email de verificación a <strong>{form.email}</strong>.</p>
           <p>Haz clic en el enlace del email para activar tu cuenta antes de iniciar sesión.</p>
@@ -116,7 +117,7 @@ const Register = () => {
       {step === 1 && (
         <form className='registerForm' onSubmit={e => { e.preventDefault(); handleNextStep() }}>
           <h1>Crear cuenta</h1>
-          <p className='registerSubtitle'>Paso 1 de 2 — Datos personales</p>
+          <p className='registerSubtitle'>Paso 1 de 2 · Datos personales</p>
 
           <div className='registerGrid'>
             <div className='loginField'>
@@ -164,7 +165,7 @@ const Register = () => {
       {step === 2 && (
         <form className='registerForm' onSubmit={(e) => void handleSubmit(e)}>
           <h1>Datos de pago</h1>
-          <p className='registerSubtitle'>Paso 2 de 2 — Registro seguro de tarjeta</p>
+          <p className='registerSubtitle'>Paso 2 de 2 · Tarjeta para los alquileres</p>
 
           <CardPreview
             cardNumber={card.cardNumber}
@@ -230,7 +231,7 @@ const Register = () => {
           </div>
 
           <div className='secureNote'>
-            <span className='lockIcon'>🔒</span> Solo se guardan los cuatro últimos dígitos de la tarjeta.
+            <Icon name='shield' /> Solo se guardan los cuatro últimos dígitos de la tarjeta.
           </div>
 
           {submitError && <p className='loginError'>{submitError}</p>}

@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import Icon from '../../components/Icon'
 import Message, { failed, ok, type Notice } from '../../components/Message'
 import { api } from '../../services/api'
 import { errorMessage } from '../../services/http'
@@ -31,7 +32,7 @@ const PasswordSection = () => {
     <div className='personalDataContainer cardSection'>
       <h2>Contraseña</h2>
       <div className='cardMasked'>
-        <span className='cardIcon'>🔒</span>
+        <span className='cardIcon'><Icon name='shield' /></span>
         <span>••••••••</span>
         {!open && <button className='editBtn' onClick={() => { setNotice(null); setOpen(true) }}>Cambiar contraseña</button>}
       </div>
